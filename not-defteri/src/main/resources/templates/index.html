@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Spring Boot Dosya Tabanlı Not Uygulaması</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+        input, textarea { width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #2e7d32; color: white; border: none; cursor: pointer; }
+        .kart { border: 1px solid #ddd; padding: 12px; margin-top: 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<h2>Yeni Not Ekle</h2>
+<form th:action="@{/ekle}" th:object="${yeniNot}" method="post">
+    <label>Başlık:</label>
+    <input type="text" th:field="*{baslik}" required placeholder="Not başlığı..." />
+    <label>İçerik:</label>
+    <textarea th:field="*{icerik}" rows="3" required placeholder="Not içeriği..."></textarea>
+    <button type="submit">Dosyaya Kaydet</button>
+</form>
+
+<hr/>
+<h3>Kayıtlı Notlar (notlar.csv)</h3>
+<div th:each="kayit : ${notlar}" class="kart">
+    <strong th:text="${kayit.baslik}">Başlık</strong>
+    <p th:text="${kayit.icerik}">İçerik</p>
+</div>
+</body>
+</html>

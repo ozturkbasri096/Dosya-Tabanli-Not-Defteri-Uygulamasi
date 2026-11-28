@@ -1,0 +1,5 @@
+com\proje\not_defteri\service\notService.class
+com\proje\not_defteri\controller\notController.class
+com\proje\not_defteri\NotDefteriApplication.class
+com\proje\not_defteri\model\not.class
+com\proje\not_defteri\repository\notRepository.class
